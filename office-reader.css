@@ -5,3 +5,18 @@
 	border: 1px solid var(--l2, var(--l1, transparent));
 	border-radius: 10px;
 }
+
+/* Document tables: a framed grid with cell borders, like a Word/WPS table. */
+.sf-table .sf-tbl {
+	border: 1px solid var(--l2, var(--l1, transparent));
+	border-radius: 4px;
+	overflow: hidden;
+}
+.sf-table .sf-tbl-h,
+.sf-table .sf-tbl-c {
+	border-right: 1px solid var(--l2, var(--l1, transparent));
+}
+.sf-table .sf-tbl-h:last-child,
+.sf-table .sf-tbl-c:last-child {
+	border-right: none;
+}
