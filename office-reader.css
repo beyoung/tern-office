@@ -1,0 +1,7 @@
+/* A Word-like "page": a centered, padded sheet with a hairline frame. */
+.sf-col[data-role="page"] {
+	padding: 22px 30px;
+	background: var(--sf-card-bg, transparent);
+	border: 1px solid var(--l2, var(--l1, transparent));
+	border-radius: 10px;
+}

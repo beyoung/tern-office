@@ -6,6 +6,7 @@ description = "Read .docx, .xlsx and .pptx files as native blocks."
 icon = "file"
 host = "host.luau"
 window = "window.luau"
+styles = ["office-reader.css"]
 
 [[blocks]]
 id = "reader"

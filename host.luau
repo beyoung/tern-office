@@ -407,14 +407,14 @@ local function image_node(b: Block, cx: BlockCx): Node
 		end
 		b.blob = id
 	end
-	local p: { [string]: any } = { blob = b.blob, alt = b.alt or "Image", max = { h = "24lines" } }
+	local p: { [string]: any } = { blob = b.blob, alt = b.alt or "Image", max = { w = "70ch", h = "24lines" } }
 	if b.w then
 		p.w = b.w
 	end
 	if b.h then
 		p.h = b.h
 	end
-	return ui.node("image", p)
+	return ui.node("col", { align = "center" }, { ui.node("image", p) })
 end
 
 local function blocks_view(section: Section, cx: BlockCx): Node
@@ -707,12 +707,18 @@ local function edit_view(state: State, cx: BlockCx): BlockView
 end
 
 local function read_view(state: State, cx: BlockCx): BlockView
+	local doc = state.doc :: Doc
 	local children: { Node } = {}
 	if can_edit(state) then
 		children[#children + 1] = ui.row({ button("Edit", "edit", "accent") })
 	end
 	children[#children + 1] = section_view(state, cx)
-	return { main = ui.col(children), dock = dock_view(state) }
+	if doc.sections[state.sec].mode == "grid" then
+		return { main = ui.col(children), dock = dock_view(state) }
+	end
+	-- Word/PowerPoint: a centered "page" with margins, like a document.
+	local page = ui.node("col", { role = "page", gap = "md", max = { w = "120ch" } }, children)
+	return { main = ui.col({ ui.node("col", { align = "center" }, { page }) }), dock = dock_view(state) }
 end
 
 tern.block.define("reader", {
